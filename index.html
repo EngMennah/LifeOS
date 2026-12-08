@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff1f7">
+  <title>LifeOS ♡ Your Cozy Space</title>
+  <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#f8b8d0">
+</head>
+<body>
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home">LifeOS <span>♡</span></a>
+    <div class="top-actions">
+      <span id="todayDate" class="date-pill"></span>
+      <button id="languageBtn" class="icon-btn" type="button">EN</button>
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="Change theme">🌙</button>
+      <button id="musicBtn" class="icon-btn" type="button" aria-label="Music">♫</button>
+    </div>
+  </header>
+
+  <nav class="navigation">
+    <a href="#home" data-i18n="navHome">الرئيسية</a>
+    <a href="#tasks" data-i18n="navTasks">مهامي</a>
+    <a href="#habits" data-i18n="navHabits">عاداتي</a>
+    <a href="#adhkar" data-i18n="navDhikr">أذكاري</a>
+    <a href="#focus" data-i18n="navFocus">تركيزي</a>
+  </nav>
+
+  <main class="container">
+    <section class="welcome-card" id="home">
+      <div class="welcome-copy">
+        <span class="eyebrow" data-i18n="welcomeEyebrow">مساحتك الصغيرة للراحة والإنجاز</span>
+        <h1><span data-i18n="hello">أهلًا يا جميلة</span> <span class="pink">♡</span></h1>
+        <p data-i18n="welcomeText">خذي يومك خطوة بخطوة. مش مطلوب منك تكوني مثالية، بس استمري.</p>
+        <div class="welcome-date" id="welcomeDate"></div>
+        <a class="primary-btn" href="#tasks" data-i18n="startDay">ابدئي يومك</a>
+      </div>
+    <div class="girl-wrap">
+  <div class="girl-halo"></div>
+
+  <div id="mascotBubble" class="mascot-bubble">
+    أهلًا يا جميلة ♡
+  </div>
+
+  <img src="assets/girl.png" alt="Cute girl illustration" class="girl-image">
+
+  <span class="floating-heart heart-one">♡</span>
+  <span class="floating-heart heart-two">✦</span>
+</div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span class="stat-icon">🌷</span>
+        <div><span class="stat-label" data-i18n="level">المستوى</span><strong id="levelValue">1</strong></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon">⭐</span>
+        <div><span class="stat-label" data-i18n="totalXP">نقاطك</span><strong id="xpValue">0 XP</strong></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon">♡</span>
+        <div><span class="stat-label" data-i18n="tasksDone">مهام مكتملة</span><strong id="doneValue">0</strong></div>
+      </article>
+    </section>
+
+    <section class="panel progress-panel">
+      <div class="section-heading">
+        <div><span class="eyebrow" data-i18n="littleProgress">إنجازاتك الصغيرة</span><h2 data-i18n="dailyProgress">تقدم اليوم</h2></div>
+        <strong id="progressPercent">0%</strong>
+      </div>
+      <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+      <p class="muted" data-i18n="progressMessage">كل خطوة صغيرة بتفرق، كمّلي بلطف مع نفسك.</p>
+    </section>
+
+    <div class="section-grid">
+      <section class="panel" id="tasks">
+        <div class="section-heading">
+          <div><span class="eyebrow" data-i18n="makeItHappen">خطوة بخطوة</span><h2 data-i18n="myTasks">قائمة مهامي</h2></div>
+          <span class="heading-icon">📝</span>
+        </div>
+        <form id="taskForm" class="add-form">
+          <input id="taskInput" type="text" maxlength="90" required data-i18n-placeholder="taskPlaceholder" placeholder="اكتبي مهمة جديدة...">
+          <button class="add-btn" type="submit">+</button>
+        </form>
+        <div id="taskList" class="task-list"></div>
+        <p id="emptyTasks" class="empty-state" data-i18n="emptyTasks">ما في مهام لسه، أضيفي أول مهمة ♡</p>
+      </section>
+
+      <section class="panel" id="habits">
+        <div class="section-heading">
+          <div><span class="eyebrow" data-i18n="smallSteps">عادات تصنع فرقًا</span><h2 data-i18n="myHabits">عاداتي اليومية</h2></div>
+          <span class="heading-icon">🌱</span>
+        </div>
+        <form id="habitForm" class="add-form">
+          <input id="habitInput" type="text" maxlength="70" required data-i18n-placeholder="habitPlaceholder" placeholder="أضيفي عادة جديدة...">
+          <button class="add-btn" type="submit">+</button>
+        </form>
+        <div id="habitList" class="habit-list"></div>
+      </section>
+    </div>
+
+    <section class="panel" id="adhkar">
+      <div class="section-heading">
+        <div><span class="eyebrow" data-i18n="peacefulHeart">طمأنينة لقلبك</span><h2 data-i18n="myDhikr">مساحة الأذكار</h2></div>
+        <span class="heading-icon">☾</span>
+      </div>
+      
+<div class="dhikr-grid">
+  <article class="dhikr-card">
+    <span class="dhikr-emoji">🌅</span>
+    <h3 data-i18n="morningDhikr">أذكار الصباح</h3>
+
+    <div class="dhikr-text-list">
+      <p>أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له.</p>
+      <p>اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.</p>
+      <p>رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.</p>
+      <p>اللهم إني أسألك العفو والعافية في الدنيا والآخرة.</p>
+      <p>بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.</p>
+      <p>اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك.</p>
+      <p>سبحان الله وبحمده.</p>
+      <p>أستغفر الله وأتوب إليه.</p>
+      <p>اللهم صل وسلم على نبينا محمد.</p>
+      <p>آية الكرسي.</p>
+      <p>سورة الإخلاص والفلق والناس.</p>
+    </div>
+
+    <p class="dhikr-count"><span id="morningCount">0</span> / 10</p>
+    <div class="counter-actions">
+      <button class="counter-btn" id="morningMinus" type="button">−</button>
+      <button class="counter-btn filled" id="morningPlus" type="button">+</button>
+    </div>
+  </article>
+
+  <article class="dhikr-card">
+    <span class="dhikr-emoji">🌙</span>
+    <h3 data-i18n="eveningDhikr">أذكار المساء</h3>
+
+    <div class="dhikr-text-list">
+      <p>أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له.</p>
+      <p>اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.</p>
+      <p>رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.</p>
+      <p>اللهم إني أسألك العفو والعافية في الدنيا والآخرة.</p>
+      <p>بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.</p>
+      <p>اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك.</p>
+      <p>سبحان الله وبحمده.</p>
+      <p>أستغفر الله وأتوب إليه.</p>
+      <p>اللهم صل وسلم على نبينا محمد.</p>
+      <p>آية الكرسي.</p>
+      <p>سورة الإخلاص والفلق والناس.</p>
+    </div>
+
+    <p class="dhikr-count"><span id="eveningCount">0</span> / 10</p>
+    <div class="counter-actions">
+      <button class="counter-btn" id="eveningMinus" type="button">−</button>
+      <button class="counter-btn filled" id="eveningPlus" type="button">+</button>
+    </div>
+  </article>
+</div>
+</section>
+    <section class="panel focus-panel" id="focus">
+      <div class="section-heading">
+        <div><span class="eyebrow" data-i18n="deepBreath">نَفَس هادئ وإنجاز</span><h2 data-i18n="focusTime">وقت التركيز</h2></div>
+        <span class="heading-icon">🎧</span>
+      </div>
+      <div class="timer-wrap">
+        <div class="timer-circle"><span id="timerDisplay">25:00</span><small data-i18n="minutesFocus">دقيقة تركيز</small></div>
+      </div>
+      <div class="timer-actions">
+        <button id="timerStart" class="primary-btn" type="button" data-i18n="start">ابدئي</button>
+        <button id="timerReset" class="secondary-btn" type="button" data-i18n="reset">إعادة</button>
+      </div>
+      <p id="timerMessage" class="muted" data-i18n="focusMessage">اختاري مهمة واحدة وامنحيها تركيزك.</p>
+    </section>
+
+    <section class="quote-card">
+      <span class="quote-sparkle">✧</span>
+      <p id="dailyQuote">أنتِ تستحقين حياة مليئة بالطمأنينة والإنجاز.</p>
+      <span class="quote-heart">♡</span>
+    </section>
+
+    <footer><span data-i18n="footerText">صُنعت بحب، ليوم ألطف وحياة أهدأ</span> <span class="pink">♡</span></footer>
+  </main>
+
+<!-- Floating LifeOS Mascot -->
+<div class="lifeos-side-mascot" aria-hidden="true">
+  <img src="assets/girl.png" alt="">
+  <span class="mascot-heart">♡</span>
+  <span class="mascot-star">✦</span>
+</div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error("Service Worker:", error));
+  });
+}
+</script>
+</body>
+</html>
